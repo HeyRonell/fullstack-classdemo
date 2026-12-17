@@ -59,4 +59,16 @@ public class CandidateController {
         candidateService.deleteCandidate(id);
         return ResponseEntity.noContent().build();
     }
+
+    @GetMapping("search/{name}")
+    public ResponseEntity<List<Candidate>> getCandidateByName(@PathVariable String name) {
+        candidateService.getCandidateByName(name);
+        return ResponseEntity.ok(candidateService.getCandidateByName(name));
+    }
+
+    @GetMapping("email/{email}")
+    public ResponseEntity<List<Candidate>> getCandidateByEmail(@PathVariable String email) {
+        candidateService.getCandidateByEmail(email);
+        return ResponseEntity.ok(candidateService.getCandidateByEmail(email));
+    }
 }
